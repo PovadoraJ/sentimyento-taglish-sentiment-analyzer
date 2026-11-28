@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sentimyento</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; margin: 0; padding: 30px 15px; color: #222; }
+    .box { max-width: 680px; margin: auto; background: #fff; padding: 28px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.08); }
+    h1 { margin: 0 0 4px; color: #1f4e79; }
+    .sub { color: #666; margin: 0 0 20px; }
+    textarea { width: 100%; height: 120px; padding: 10px; font-size: 15px; border: 1px solid #bbb; border-radius: 6px; box-sizing: border-box; }
+    button { margin-top: 12px; padding: 10px 22px; font-size: 15px; background: #1f4e79; color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+    button:hover { background: #163a5a; }
+    .error { color: #b00020; margin-top: 10px; }
+    .result { margin-top: 22px; padding: 18px; border-radius: 8px; }
+    .Positive { background: #e6f4ea; border-left: 6px solid #2e7d32; }
+    .Neutral  { background: #fff8e1; border-left: 6px solid #f9a825; }
+    .Negative { background: #fdecea; border-left: 6px solid #c62828; }
+    .label { font-size: 26px; font-weight: bold; }
+    .bar-row { display: flex; align-items: center; margin: 6px 0; font-size: 14px; }
+    .bar-name { width: 80px; }
+    .bar { flex: 1; background: #ddd; height: 12px; border-radius: 6px; overflow: hidden; margin: 0 10px; }
+    .fill { height: 100%; background: #1f4e79; }
+    .chip { display: inline-block; background: #fff; border: 1px solid #999; border-radius: 14px; padding: 3px 10px; margin: 3px 4px 0 0; font-size: 13px; }
+    .note { font-size: 12px; color: #777; margin-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Sentimyento</h1>
+    <p class="sub">A Machine Learning-Based Sentiment Analyzer for Taglish Customer Reviews</p>
+
+    <form method="POST">
+      <textarea name="review" placeholder="Paste a Taglish review here...">{{ review }}</textarea>
+      <button type="submit">Analyze</button>
+    </form>
+
+    {% if error %}<p class="error">{{ error }}</p>{% endif %}
+
+    {% if result %}
+    <div class="result {{ result.label }}">
+      <div class="label">{{ result.label }} ({{ result.confidence }}%)</div>
+      {% for name, value in result.scores.items() %}
+      <div class="bar-row">
+        <span class="bar-name">{{ name }}</span>
+        <div class="bar"><div class="fill" style="width: {{ value }}%"></div></div>
+        <span>{{ value }}%</span>
+      </div>
+      {% endfor %}
+      <p><strong>Words that influenced this result:</strong></p>
+      {% if result.words %}
+        {% for w in result.words %}<span class="chip">{{ w }}</span>{% endfor %}
+      {% else %}
+        <p>No strong keywords found.</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <p class="note">Trained on the FiReCS dataset (CC BY 4.0). Predictions can be wrong, especially for mixed or sarcastic reviews.</p>
+  </div>
+</body>
+</html>
