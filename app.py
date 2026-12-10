@@ -19,25 +19,38 @@ def clean_text(text):
     text = re.sub(r"\s+", " ", text).strip()
     return text
 
+def top_features(vec, idx, names, n=5):
+    contribution = vec.toarray()[0] * model.coef_[idx]
+
+    def pick(order):
+        return [(str(names[i]), float(contribution[i])) for i in order[:20] if contribution[i] != 0]
+
+    support = [c for c in pick(np.argsort(contribution)[::-1]) if c[1] > 0]
+    against = [c for c in pick(np.argsort(contribution)) if c[1] < 0]
+
+    def dedupe(items):
+        # drop a single word if it is already part of a shown phrase
+        phrases = [w for w, _ in items if " " in w]
+        keep = [w for w, _ in items if " " in w or not any(w in p.split() for p in phrases)]
+        return keep[:n]
+
+    return dedupe(support), dedupe(against)
 
 def predict(text):
     cleaned = clean_text(text)
     vec = tfidf.transform([cleaned])
     probs = model.predict_proba(vec)[0]
     idx = int(probs.argmax())
-
-    # Words that pushed the prediction toward the chosen class
     names = tfidf.get_feature_names_out()
-    row = vec.toarray()[0]
-    contribution = row * model.coef_[idx]
-    top = np.argsort(contribution)[::-1][:5]
-    words = [str(names[i]) for i in top if contribution[i] > 0]
-
+    support, against = top_features(vec, idx, names)
+    ranked = sorted(probs, reverse=True)
     return {
         "label": LABELS[idx],
         "confidence": round(float(probs[idx]) * 100, 1),
         "scores": {LABELS[i]: round(float(probs[i]) * 100, 1) for i in range(3)},
-        "words": words,
+        "words": support,
+        "against": against,
+        "low_confidence": float(ranked[0] - ranked[1]) < 0.15,
     }
 
 
