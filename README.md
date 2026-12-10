@@ -42,6 +42,13 @@ the same result as in the notebook.
 FiReCS (Cosme & De Leon, 2024), CC BY 4.0:
 https://huggingface.co/datasets/ccosme/FiReCS
 
+## Improvements after the proposal critique
+
+- **Negation:** TF-IDF uses word pairs (`ngram_range=(1,2)`). Pairs like "hindi maganda" are kept in the vocabulary (399 negation-initial pairs), and the model gives them the opposite sign from the single word "maganda". The Flask app now shows words that push for and against the prediction.
+- **Mixed reviews:** Mixed reviews appear in all three classes. By inspection, Neutral mostly holds praise with a small flaw, while Negative holds reviews where the flaw is the main point. Some Neutral errors are label ambiguity, not model failure.
+- **Informal text:** Elongation reduction (3+ repeated characters become 2), `sublinear_tf=True` and `min_df=2` are used. Experiments (unigram, (1,3), min_df 1/3/5, no elongation reduction, slang normalization, character n-grams) changed validation accuracy by at most about 1.2 points, within random variation, so the original settings were kept.
+- **Baseline comparison (validation set, 1,468 reviews):** Naive Bayes 0.8072 accuracy / 0.8092 macro-F1; Logistic Regression 0.8134 / 0.8151. The gap is small. Most errors (255 of 274 for Logistic Regression) involve the Neutral class.
+- **Error analysis:** Reviews with a negation word had slightly lower accuracy (0.791) than reviews without one (0.832).
+
 ## Next steps
-Retrain locally, try a linear SVM and cross-validation, test once on the official test
-set, and improve the app (low-confidence flag, cleaner keyword list).
+Retrain locally with a training script, try a linear SVM and cross-validation, test once on the official test set, and expand the slang normalization list.
