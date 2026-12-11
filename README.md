@@ -48,7 +48,8 @@ https://huggingface.co/datasets/ccosme/FiReCS
 - **Mixed reviews:** Mixed reviews appear in all three classes. By inspection, Neutral mostly holds praise with a small flaw, while Negative holds reviews where the flaw is the main point. Some Neutral errors are label ambiguity, not model failure. The FiReCS dataset card (Cosme & De Leon, 2024) describes three annotators, with a third resolving disagreements (Krippendorff's alpha 0.83), but gives no written rule for mixed reviews. The convention described here is therefore an observation from sample inspection, not a stated annotation rule.
 - **Informal text:** Elongation reduction (3+ repeated characters become 2), `sublinear_tf=True` and `min_df=2` are used. Experiments (unigram, (1,3), min_df 1/3/5, no elongation reduction, slang normalization, character n-grams) changed validation accuracy by at most about 1.2 points, within random variation, so the original settings were kept.
 - **Baseline comparison (validation set, 1,468 reviews):** Naive Bayes 0.8072 accuracy / 0.8092 macro-F1; Logistic Regression 0.8134 / 0.8151. The gap is small. Most errors (255 of 274 for Logistic Regression) involve the Neutral class.
+- **Official test set (used once, 3,147 reviews):** Logistic Regression 0.8027 accuracy / 0.8053 macro-F1, about one point below validation.
 - **Error analysis:** Reviews with a negation word had slightly lower accuracy (0.791) than reviews without one (0.832).
 
 ## Next steps
-Retrain locally with a training script, try a linear SVM and cross-validation, test once on the official test set, and expand the slang normalization list.
+Retrain locally with a training script, try a linear SVM and cross-validation, and expand the slang normalization list.
