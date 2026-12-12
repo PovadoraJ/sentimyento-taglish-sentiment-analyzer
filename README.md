@@ -13,6 +13,7 @@ influenced the result.
 
 ## Videos
 - [Checkpoint 2 presentation video (Teams recording, CIT-U account required)](https://cebuinstituteoftechnology-my.sharepoint.com/:v:/g/personal/jennifer_povadora_cit_edu/IQBkqeoADqHqQrASjQaovXraAeVHUHi_wCutb1-hsGFQOzQ?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=0vdX0i)
+- [Final presentation video (Teams recording, CIT-U account required)](https://cebuinstituteoftechnology-my.sharepoint.com/:v:/r/personal/jennifer_povadora_cit_edu/_layouts/15/stream.aspx?id=%2Fpersonal%2Fjennifer_povadora_cit_edu%2FDocuments%2FRecordings%2FSentimyento%20Taglish%20Sentiment%20Analyzer%20%E2%80%93%20Final%20Video%20Presentation%20-%20PovadoraJ-20261212_092431-Meeting%20Recording.mp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&share=cQrgR8QznqK9T7BWaqahpzkgEgUC5LE7ao3sve8K9t42DMWSyQ)
 
 ## Contents
 - `Sentimyento_Checkpoint2.ipynb`: Colab notebook (data loading, cleaning, TF-IDF, training, evaluation)
